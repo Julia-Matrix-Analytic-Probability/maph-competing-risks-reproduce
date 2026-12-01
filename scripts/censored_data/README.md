@@ -1,4 +1,4 @@
-# Heavily censored data and per-cause models (Section 5.3)
+# Heavily censored data and per-cause models (Section 5)
 
 These scripts produce every number, table, and figure of the subsection
 "Heavily censored data and per-cause models" (`sec:censored-data`) of the

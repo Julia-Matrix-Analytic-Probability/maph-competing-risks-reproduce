@@ -44,7 +44,7 @@ discharges that need further care.
   also prints the matrices of the worked moment-based initialization in
   Appendix D.
 
-### 2. Recovering a known law (Section 5.1, Tables 2 and 3, Figures 3 and 4)
+### 2. Recovering a known law (Section 5, "Verification via synthetic data", Tables 2 and 3, Figures 3 and 4)
 
 We simulate from the running example and fit a fully connected `MAPH_{4,3}`.
 MAPH parameters are not identifiable, so recovery is measured on the law, not
@@ -62,7 +62,7 @@ error of the sub-distribution functions.
   (Table 3). The fit is already close at `m = 2`, and the log-likelihood rises
   at every iteration of every run.
 
-### 3. Intensive-care length of stay (Section 5.2, Tables 4 and 5, Figure 5)
+### 3. Intensive-care length of stay (Section 5, "Application to intensive-care length of stay", Tables 4 and 5, Figure 5)
 
 The data are 650 intensive-care stays without pneumonia at admission
 (Beyersmann, Allignol, and Schumacher, 2012). There are 589 alive discharges,
@@ -76,7 +76,7 @@ phase-type competing risks model to the same patients.
   the Aalen-Johansen estimate (Table 5). It writes the coordinates of Figure 5
   to `icu_censored_fig.txt`.
 
-### 4. Heavily censored data and per-cause models (Section 5.3, Tables 6 and 7, Figure 6)
+### 4. Heavily censored data and per-cause models (Section 5, "Heavily censored data and per-cause models", Tables 6 and 7, Figure 6)
 
 Two classical datasets from the R package `survival` are heavily censored.
 PBC has 418 patients and 55% censoring. MGUS2 has 1,384 patients and 30%
