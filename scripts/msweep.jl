@@ -1,0 +1,44 @@
+# Phase-order sweep for the running MAPH_{4,3} example (Table tab:msweep in
+# Section 6.2). Refits a single L=5000 sample at orders m = 2..7 from the
+# moment-based initialization and reports, per m: number of free parameters,
+# per-observation log-likelihood, its gap to the truth, the sub-distribution
+# IAE against the truth, and the iteration count. See verify2.jl for the
+# ground-truth definition.
+using PhaseTypeDistributions, PhaseTypeDistributionsFitting
+using Distributions, StableRNGs, Statistics, LinearAlgebra, Printf
+const PTDF = PhaseTypeDistributionsFitting
+
+# The sparse MAPH_{4,3} ground truth of Figure 1 / eq:verif-truth.
+T = [-3.0 1.0 0.0 0.0;
+      0.5 -3.0 1.5 0.0;
+      0.0 0.5 -3.0 1.0;
+      1.0 0.0 0.5 -3.5]
+D = [2.0 0.0 0.0;
+     0.0 1.0 0.0;
+     0.0 0.5 1.0;
+     0.0 0.0 2.0]
+truth = MAPHDist([0.4, 0.3, 0.2, 0.1], T, D)
+n = 3
+
+L = 5000
+data = rand(StableRNG(199), truth, L)
+ll(d) = sum(log(pdf(d, t, k)) for (t, k) in data)
+lltruth = ll(truth)
+grid = collect(range(0.01, 6.0; length = 120))
+iae(d) = sum(abs(cdf(d, t, k) - cdf(truth, t, k)) for t in grid, k in 1:n) / length(grid)
+
+@printf("truth per-obs LL = %.5f\n", lltruth / L)
+@printf("%-3s %-6s %-10s %-11s %-9s %-7s %-6s %-8s\n",
+        "m", "npar", "perobsLL", "dLL/L", "subIAE", "iters", "conv", "monotone")
+for m in 2:7
+    init = PTDF.maph_moment_init(m, data)
+    res = PTDF._maph_em(Vector(initial_prob(init)), Matrix(subgenerator(init)),
+                        Matrix(exit_rate_matrix(init)), data;
+                        maxiter = 5000, tol = 1e-7)
+    f = MAPHDist(res.α, res.T, res.D)
+    k = (m - 1) + m * (m - 1) + m * n
+    llf = ll(f)
+    mono = all(diff(res.loglik) .>= -1e-8)
+    @printf("%-3d %-6d %-10.4f %-11.2e %-9.4f %-7d %-6s %-8s\n",
+            m, k, llf / L, (llf - lltruth) / L, iae(f), res.iterations, res.converged, mono)
+end

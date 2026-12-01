@@ -1,0 +1,5 @@
+.DS_Store
+*.lock
+*.jls
+logs/
+scripts/censored_data/results/full_*
