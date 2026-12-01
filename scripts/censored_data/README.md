@@ -78,18 +78,22 @@ Aalen-Johansen are for rare / common cause.
 
 **10-fold cross-validation** (`cv_*_fold*.csv`, summarised by `cv_summary.py`).
 Folds are stratified by outcome; splits are chosen on the training folds;
-censored held-out records are scored by `log S(c)`. Acyclic and independent
-clocks were not cross-validated.
+censored held-out records are scored by `log S(c)`. Acyclic was not
+cross-validated. The independent clocks are cross-validated on the same folds
+by `cv_clocks.jl` (`cv_clocks_*_fold*.csv`).
 
-- PBC: all structures and orders within 2.5 nats of each other (fold SE about 1).
+- PBC: the other structures, at all orders, within 2.5 nats of each other (fold SE about 1).
 - MGUS2: cause-specific blocks (m = 4) best; shared front end 1.6 nats behind
   (SE 0.7); Coxian 4.4 behind (SE 1.6).
+- Independent clocks: on MGUS2 the 2x4 pair (24 parameters) is level with
+  cause-specific blocks (0.04 behind, SE 2.2), and the AIC-best 1x2 pair is 5.5
+  behind (SE 4.9). On PBC the best pair (2x1) is 1.1 behind (SE 1.9).
 
 **Reading.** The censoring result is strong on both datasets. Sharing phases
 gives no consistent gain: on MGUS2 the AIC prefers the shared Coxian but CV
 prefers cause-specific blocks, and PBC is a tie. The independent clocks, the
-one structure that can be fitted cause by cause, are clearly worse on MGUS2
-(even 24 parameters reach only -3629.20, below the 11-parameter Coxian).
+one structure that can be fitted cause by cause, are worse by AIC on MGUS2 and
+need 24 parameters to match the 13-parameter cause-specific blocks in CV.
 
 ## Running
 
@@ -104,6 +108,7 @@ julia --project=../.. naive.jl mgus2_cr.csv             # shortcut vs joint (als
 python3 make_tex_figure.py mgus2_cr 0.5             # pgfplots coordinates for Figure 6
 julia --project=../.. latent_clocks.jl pbc_cr.csv       # independent clocks (also mgus2_cr.csv)
 julia --project=../.. cv.jl pbc_cr.csv 3 [maxorder]     # one CV fold; run folds 1..10 per dataset
+julia --project=../.. cv_clocks.jl pbc_cr.csv           # CV of the clocks, all folds (also mgus2_cr.csv)
 python3 cv_summary.py pbc_cr                        # CV totals and SEs
 Rscript plot_cif.R                                  # diagnostic CIF plots (not in the paper)
 ```

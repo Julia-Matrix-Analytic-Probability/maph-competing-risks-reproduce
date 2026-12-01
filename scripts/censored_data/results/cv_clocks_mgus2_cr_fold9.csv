@@ -1,0 +1,13 @@
+data,fold,model,m,split,npar,train_loglik,test_loglik,n_test
+mgus2_cr.csv,9,clocks1x1,1,1x1,2,-3309.5242,-362.9521,138
+mgus2_cr.csv,9,clocks1x2,2,1x2,6,-3280.9772,-357.1578,138
+mgus2_cr.csv,9,clocks1x3,3,1x3,12,-3277.9754,-356.0896,138
+mgus2_cr.csv,9,clocks1x4,4,1x4,20,-3276.7847,-355.3672,138
+mgus2_cr.csv,9,clocks2x1,2,2x1,6,-3306.7158,-363.0266,138
+mgus2_cr.csv,9,clocks2x2,4,2x2,10,-3278.1688,-357.2323,138
+mgus2_cr.csv,9,clocks2x3,6,2x3,16,-3275.1670,-356.1641,138
+mgus2_cr.csv,9,clocks2x4,8,2x4,24,-3273.9763,-355.4416,138
+mgus2_cr.csv,9,clocks3x1,3,3x1,12,-3306.6753,-363.0400,138
+mgus2_cr.csv,9,clocks3x2,6,3x2,16,-3278.1284,-357.2457,138
+mgus2_cr.csv,9,clocks3x3,9,3x3,22,-3275.1265,-356.1775,138
+mgus2_cr.csv,9,clocks3x4,12,3x4,30,-3273.9358,-355.4551,138
