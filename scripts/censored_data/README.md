@@ -55,7 +55,7 @@ Aalen-Johansen are for rare / common cause.
 |---|---|---|---|
 | PBC | shortcut (censored dropped) | -894.17 | 0.057 / 0.365 |
 | PBC | joint censored EM | -713.64 | 0.011 / 0.062 |
-| MGUS2 | shortcut (censored dropped) | -3888.18 | 0.045 / 0.198 |
+| MGUS2 | shortcut (censored dropped) | -3887.83 | 0.045 / 0.198 |
 | MGUS2 | joint censored EM | -3629.05 | 0.030 / 0.031 |
 
 **AIC-best order per structure** (paper Table 7; `table_*.csv`,
@@ -70,10 +70,10 @@ Aalen-Johansen are for rare / common cause.
 | PBC | dense | 3 | | 14 | -713.06 | 1454.1 |
 | PBC | independent clocks | 2 | 2x1 | 6 | -714.32 | **1440.6** |
 | MGUS2 | cause-specific blocks | 4 | 1+3 | 13 | -3629.05 | 7284.1 |
-| MGUS2 | shared front end | 4 | 1+2 | 13 | -3628.96 | 7283.9 |
-| MGUS2 | Coxian | 4 | | 11 | -3628.64 | **7279.3** |
-| MGUS2 | acyclic | 3 | | 11 | -3632.85 | 7287.7 |
-| MGUS2 | dense | 3 | | 14 | -3632.85 | 7293.7 |
+| MGUS2 | shared front end | 4 | 1+2 | 13 | -3628.97 | 7283.9 |
+| MGUS2 | Coxian | 4 | | 11 | -3628.65 | **7279.3** |
+| MGUS2 | acyclic | 3 | | 11 | -3632.86 | 7287.7 |
+| MGUS2 | dense | 3 | | 14 | -3632.86 | 7293.7 |
 | MGUS2 | independent clocks | 2 | 1x2 | 6 | -3638.08 | 7288.2 |
 
 **10-fold cross-validation** (`cv_*_fold*.csv`, summarised by `cv_summary.py`).
@@ -82,11 +82,11 @@ censored held-out records are scored by `log S(c)`. Acyclic was not
 cross-validated. The independent clocks are cross-validated on the same folds
 by `cv_clocks.jl` (`cv_clocks_*_fold*.csv`).
 
-- PBC: the other structures, at all orders, within 2.5 nats of each other (fold SE about 1).
-- MGUS2: cause-specific blocks (m = 4) best; shared front end 1.6 nats behind
-  (SE 0.7); Coxian 4.4 behind (SE 1.6).
+- PBC: the other structures, at all orders, within 2.5 of each other in held-out log-likelihood (fold SE about 1).
+- MGUS2: cause-specific blocks (m = 4) best; shared front end 1.7 behind
+  (SE 0.7); Coxian 4.5 behind (SE 1.6).
 - Independent clocks: on MGUS2 the 2x4 pair (24 parameters) is level with
-  cause-specific blocks (0.04 behind, SE 2.2), and the AIC-best 1x2 pair is 5.5
+  cause-specific blocks (0.1 behind, SE 2.1), and the AIC-best 1x2 pair is 5.5
   behind (SE 4.9). On PBC the best pair (2x1) is 1.1 behind (SE 1.9).
 
 **Reading.** The censoring result is strong on both datasets. Sharing phases

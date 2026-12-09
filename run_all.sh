@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun every numerical result of the paper, in dependency order.
 # Logs go to logs/. Independent jobs run in parallel, JOBS at a time
-# (default 4), next to the five jobs of Sections 2 to 5.2.
+# (default 4), next to the six jobs of Sections 2 to 5.2.
 # Usage: ./run_all.sh  or  JOBS=6 ./run_all.sh
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -20,6 +20,7 @@ echo "== Section 2 and Section 5.1: running example and synthetic data"
 
 echo "== Section 5.2: intensive-care data"
 (cd scripts && $J realdata_censored.jl > ../logs/realdata_censored.log 2>&1) &
+(cd scripts && $J icu_diagnostics.jl   > ../logs/icu_diagnostics.log 2>&1) &
 
 echo "== Section 5.3: PBC and MGUS2"
 cd scripts/censored_data

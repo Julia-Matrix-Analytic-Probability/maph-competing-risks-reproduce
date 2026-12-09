@@ -53,9 +53,9 @@ conditional means and squared coefficients of variation, and the integrated
 error of the sub-distribution functions.
 
 - `scripts/verify2.jl` fits a single sample of size `L = 5,000` and compares the
-  true and fitted `F(t,k)` (Figure 3(b), written to `figdata2.csv`).
+  true and fitted `F(t,k)` (Figure 3(a), written to `figdata2.csv`).
 - `scripts/verify_scaling.jl` repeats the fit 10 times at each sample size from
-  `L = 200` to `L = 20,000` (Table 2 and Figure 3(a), written to
+  `L = 200` to `L = 20,000` (Table 2 and Figure 3(b), written to
   `verify_scaling.csv`). The errors fall at about the rate `L^(-1/2)`. It takes
   about 85 minutes.
 - `scripts/msweep.jl` refits one `L = 5,000` sample at orders `m = 2, ..., 7`,
@@ -73,9 +73,13 @@ phase-type competing risks model to the same patients.
 - `scripts/realdata_censored.jl` fits general and Coxian MAPH models of orders
   `m = 1, ..., 5` to all 650 records with the censored EM (Table 4). It refits
   Lindqvist's model at his own order. This raises the log-likelihood by 21.3
-  nats with the same eight parameters, and more than halves the distance to
+  with the same eight parameters, and more than halves the distance to
   the Aalen-Johansen estimate (Table 5). It writes the coordinates of Figure 4
   to `icu_censored_fig.txt`.
+- `scripts/icu_diagnostics.jl` runs two checks quoted in the text. It fits
+  single EM runs from the default initialization, to set against the
+  multi-start panel. It also starts the EM at Lindqvist's published
+  estimates, and shows that the log-likelihood keeps rising from there.
 
 ### 4. Heavily censored data and per-cause models (Section 5, "Heavily censored data and per-cause models", Tables 6 and 7, Figure 5)
 
@@ -87,7 +91,7 @@ censoring. They show two things.
   own phase-type block is itself a MAPH. Under censoring it cannot be fitted
   cause by cause, because a censored record's likelihood involves every cause.
   Fitting each block on its own cause's events, with the censored records
-  dropped, distorts the estimates badly. On MGUS2 it costs 259 nats and puts
+  dropped, distorts the estimates badly. On MGUS2 it costs 259 in log-likelihood and puts
   death by 30 years at 0.88, against the Aalen-Johansen 0.78 (Table 6 and
   Figure 5).
 - **Sharing phases between causes.** Six structures are compared by AIC and by

@@ -32,27 +32,10 @@ grid = collect(range(0.01, 6.0; length=120))
 iae(d) = sum(abs(cdf(d,t,k)-cdf(truth,t,k)) for t in grid, k in 1:n)/length(grid)
 
 println("# TRUTH pi=$(round.(π_true,digits=4)) condmean=$(round.(cm_true,digits=4)) condscv=$(round.(cs_true,digits=4))")
-println("\n## (A) Recovery vs L  (moment init, 12 reps)")
-@printf("%-6s %-9s %-11s %-10s %-10s %-9s\n","L","pi_err","cmean_re","cscv_re","subcdfIAE","dLL/L")
-Ls=[200,500,1000,2000,5000]; reps=12
-for L in Ls
-    a=zeros(5)
-    for r in 1:reps
-        data=rand(StableRNG(3000L+r),truth,L)
-        res=fit_em(data, PTDF.maph_moment_init(m,data))
-        f=MAPHDist(res.α,res.T,res.D)
-        cm=[mean(conditional_time(f,k)) for k in 1:n]; cs=[scv(conditional_time(f,k)) for k in 1:n]
-        a.+=[maximum(abs.(marginal_absorption(f).-π_true)),
-             maximum(abs.(cm.-cm_true)./cm_true), maximum(abs.(cs.-cs_true)./cs_true),
-             iae(f), (ll(f,data)-ll(truth,data))/L]
-    end
-    a./=reps
-    @printf("%-6d %-9.4f %-11.4f %-10.4f %-10.4f %-9.5f\n",L,a...)
-end
-
-# Figure data: true vs fitted sub-cdf at one representative L=5000 dataset.
+# Figure 3(a): true vs fitted sub-cdf on one L=5000 sample (the sample of Table 3),
+# fitted from the moment-based initialization. Table 2 and Figure 3(b) are in verify_scaling.jl.
 data=rand(StableRNG(199),truth,5000)
-res=fit_em(data, PTDF.maph_simplified_init(m,data)); f=MAPHDist(res.α,res.T,res.D)
+res=fit_em(data, PTDF.maph_moment_init(m,data)); f=MAPHDist(res.α,res.T,res.D)
 println("\n## FIGDATA  fit: converged=$(res.converged) iters=$(res.iterations) dLL/L=$(round((ll(f,data)-ll(truth,data))/5000,digits=5))")
 open(joinpath(@__DIR__, "figdata2.csv"),"w") do io
     println(io,"t,F1_true,F1_fit,F2_true,F2_fit,F3_true,F3_fit")
