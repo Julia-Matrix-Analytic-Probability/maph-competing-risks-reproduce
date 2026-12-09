@@ -136,7 +136,7 @@ exposure_scale(events, cens) = (sum(first.(events)) + sum(cens)) / length(events
 """Multi-start EM within structure s. All `starts` run for `short` iterations;
 the best `keep` then run to convergence. Returns (best fit, best loglik)."""
 function fit_structure(s::Structure, events, cens; starts = 20, rng = StableRNG(1),
-                       short = 150, keep = 3, maxiter = 3000, tol = 1e-8)
+                       short = 150, keep = 3, maxiter = 3000, tol = 1e-5)
     μ̄ = exposure_scale(events, cens)
     recs = records(events, cens)
     stage1 = Tuple{MAPHDist, Float64}[]
@@ -250,7 +250,7 @@ function fit_all(events, cens, n; families = NEST_ORDER, orders = 3:6, starts = 
         f, ll = fit_structure(s, events, cens; starts = starts, keep = keep, maxiter = maxiter,
                               rng = StableRNG(seed + 100m + j))
         for d0 in warm_starts(fits, s, μ̄)
-            g = try fit_mle(MAPHDist, events; init = d0, censored = cens, maxiter = maxiter, tol = 1e-8)
+            g = try fit_mle(MAPHDist, events; init = d0, censored = cens, maxiter = maxiter, tol = 1e-5)
                 catch; continue; end
             lg = loglik(g, recs); lg > ll && ((f, ll) = (g, lg))
         end

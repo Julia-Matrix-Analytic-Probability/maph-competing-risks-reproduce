@@ -34,7 +34,7 @@ ll(d, data) = sum(log(pdf(d, t, k)) for (t, k) in data)
 function fit_em(data, init)
     PTDF._maph_em(Vector(initial_prob(init)), Matrix(subgenerator(init)),
                   Matrix(exit_rate_matrix(init)), data;
-                  maxiter = 5000, tol = 1e-7)
+                  maxiter = 5000, tol = 1e-5)
 end
 refof(data) = (c = zeros(Int, n); for (_, k) in data; c[k] += 1; end; argmax(c))
 
@@ -42,7 +42,7 @@ grid = collect(range(0.01, 6.0; length = 120))
 iae(d) = sum(abs(cdf(d, t, k) - cdf(truth, t, k)) for t in grid, k in 1:n) / length(grid)
 
 Ls   = [200, 500, 1000, 2000, 5000, 10000, 20000]
-reps = 12
+reps = 10
 
 open(joinpath(@__DIR__, "verify_scaling.csv"), "w") do io
     println(io, "L,pi_err,pi_se,cmean_re,cmean_se,cscv_re,cscv_se,iae,iae_se,dll")

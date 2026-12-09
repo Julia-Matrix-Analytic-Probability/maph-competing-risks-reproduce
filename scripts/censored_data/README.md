@@ -40,15 +40,15 @@ The code names differ from the paper's names in one place.
 | `latent_clocks.jl` | independent clocks | cause-specific hazards: an independent PH clock per cause; a MAPH on the product space with `T = T1 ⊕ T2`. Its likelihood factorizes, so each clock is fitted alone by the censored PH EM, with the other cause's events treated as censored |
 
 Orders `m = 3..6` for the first five structures. Each fit is the best of 20
-random starts (150 iterations each, the best 3 run to 3,000 iterations, tol
-1e-8), followed by warm starts from the fits nested in it (`refine.jl`), so a
+random starts (150 iterations each, the best 3 run to at most 3,000
+iterations), followed by warm starts from the fits nested in it (`refine.jl`), so a
 larger model is never fitted worse than a model it contains. Clocks: up to 3
 phases for the rare cause and 4 for the common cause, 20 starts each.
 
 ## Results
 
 **Joint fit vs. the cause-by-cause shortcut** (same block model; paper Table 6
-and Figure 6; `naive_*.csv`, `fig_mgus2_cr.tex`). Sup distances to
+and Figure 5; `naive_*.csv`, `fig_mgus2_cr.tex`). Sup distances to
 Aalen-Johansen are for rare / common cause.
 
 | data | fit | log-lik | sup distance |
@@ -105,7 +105,7 @@ julia --project=../.. fit_full.jl pbc_cr.csv separate 4 # one (data, structure, 
 julia --project=../.. refine.jl pbc_cr.csv              # warm-start refinement (also mgus2_cr.csv)
 julia --project=../.. summarize.jl                      # table_*.csv and cif_*.csv
 julia --project=../.. naive.jl mgus2_cr.csv             # shortcut vs joint (also pbc_cr.csv)
-python3 make_tex_figure.py mgus2_cr 0.5             # pgfplots coordinates for Figure 6
+python3 make_tex_figure.py mgus2_cr 0.5             # pgfplots coordinates for Figure 5
 julia --project=../.. latent_clocks.jl pbc_cr.csv       # independent clocks (also mgus2_cr.csv)
 julia --project=../.. cv.jl pbc_cr.csv 3 [maxorder]     # one CV fold; run folds 1..10 per dataset
 julia --project=../.. cv_clocks.jl pbc_cr.csv           # CV of the clocks, all folds (also mgus2_cr.csv)

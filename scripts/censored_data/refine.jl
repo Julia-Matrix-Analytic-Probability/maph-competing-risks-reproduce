@@ -92,7 +92,7 @@ for (model, m) in order
         old = get(fits, key, (ll = -Inf,)).ll
         for d0 in warm_starts(s, μ̄)
             f = try
-                fit_mle(MAPHDist, events; init = d0, censored = cens, maxiter = 3000, tol = 1e-8)
+                fit_mle(MAPHDist, events; init = d0, censored = cens, maxiter = 3000, tol = 1e-5)
             catch
                 continue
             end

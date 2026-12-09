@@ -40,11 +40,11 @@ is used throughout. Its three causes can be read as a healthy discharge and two
 discharges that need further care.
 
 - `scripts/running_example.jl` computes its sub-distribution functions
-  `F(u,k)` and sub-densities `f(u,k)` (Figure 2, written to `sec2data.csv`). It
+  `F(t,k)` and sub-densities `f(t,k)` (Figure 2, written to `sec2data.csv`). It
   also prints the matrices of the worked moment-based initialization in
   Appendix D.
 
-### 2. Recovering a known law (Section 5, "Verification via synthetic data", Tables 2 and 3, Figures 3 and 4)
+### 2. Recovering a known law (Section 5, "Verification via synthetic data", Tables 2 and 3, Figure 3)
 
 We simulate from the running example and fit a fully connected `MAPH_{4,3}`.
 MAPH parameters are not identifiable, so recovery is measured on the law, not
@@ -53,16 +53,17 @@ conditional means and squared coefficients of variation, and the integrated
 error of the sub-distribution functions.
 
 - `scripts/verify2.jl` fits a single sample of size `L = 5,000` and compares the
-  true and fitted `F(u,k)` (Figure 3, written to `figdata2.csv`).
-- `scripts/verify_scaling.jl` repeats the fit 12 times at each sample size from
-  `L = 200` to `L = 20,000` (Table 2 and Figure 4, written to
+  true and fitted `F(t,k)` (Figure 3(b), written to `figdata2.csv`).
+- `scripts/verify_scaling.jl` repeats the fit 10 times at each sample size from
+  `L = 200` to `L = 20,000` (Table 2 and Figure 3(a), written to
   `verify_scaling.csv`). The errors fall at about the rate `L^(-1/2)`. It takes
-  about 100 minutes.
-- `scripts/msweep.jl` refits one `L = 5,000` sample at orders `m = 2, ..., 7`
-  (Table 3). The fit is already close at `m = 2`, and the log-likelihood rises
-  at every iteration of every run.
+  about 85 minutes.
+- `scripts/msweep.jl` refits one `L = 5,000` sample at orders `m = 2, ..., 7`,
+  from the moment-based and from the simplified initialization (Table 3,
+  written to `msweep.csv`). The fit is already close at `m = 2`, and the
+  log-likelihood rises at every iteration of every run.
 
-### 3. Intensive-care length of stay (Section 5, "Application to intensive-care length of stay", Tables 4 and 5, Figure 5)
+### 3. Intensive-care length of stay (Section 5, "Application to intensive-care length of stay", Tables 4 and 5, Figure 4)
 
 The data are 650 intensive-care stays without pneumonia at admission
 (Beyersmann, Allignol, and Schumacher, 2012). There are 589 alive discharges,
@@ -73,10 +74,10 @@ phase-type competing risks model to the same patients.
   `m = 1, ..., 5` to all 650 records with the censored EM (Table 4). It refits
   Lindqvist's model at his own order. This raises the log-likelihood by 21.3
   nats with the same eight parameters, and more than halves the distance to
-  the Aalen-Johansen estimate (Table 5). It writes the coordinates of Figure 5
+  the Aalen-Johansen estimate (Table 5). It writes the coordinates of Figure 4
   to `icu_censored_fig.txt`.
 
-### 4. Heavily censored data and per-cause models (Section 5, "Heavily censored data and per-cause models", Tables 6 and 7, Figure 6)
+### 4. Heavily censored data and per-cause models (Section 5, "Heavily censored data and per-cause models", Tables 6 and 7, Figure 5)
 
 Two classical datasets from the R package `survival` are heavily censored.
 PBC has 418 patients and 55% censoring. MGUS2 has 1,384 patients and 30%
@@ -88,7 +89,7 @@ censoring. They show two things.
   Fitting each block on its own cause's events, with the censored records
   dropped, distorts the estimates badly. On MGUS2 it costs 259 nats and puts
   death by 30 years at 0.88, against the Aalen-Johansen 0.78 (Table 6 and
-  Figure 6).
+  Figure 5).
 - **Sharing phases between causes.** Six structures are compared by AIC and by
   10-fold cross-validation (Table 7): cause-specific blocks, a shared front
   end, Coxian, acyclic, dense, and independent phase-type clocks (a
@@ -106,6 +107,15 @@ Then, from the repository root:
 ```sh
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 julia --project=. scripts/realdata_censored.jl
+```
+
+Every EM run stops when one iteration raises the log-likelihood by less than
+`1e-5`, or at the iteration cap set in its script.
+
+To rerun everything in order, with logs in `logs/`:
+
+```sh
+./run_all.sh
 ```
 
 `Project.toml` and `Manifest.toml` pin both packages to the exact commits used

@@ -80,7 +80,7 @@ function coxian_maph(m, λ, cont, ρ)
     return MAPHDist(α, T, D)
 end
 
-function fit_coxian(m; maxiter = 3000, tol = 1e-10)
+function fit_coxian(m; maxiter = 3000, tol = 1e-5)
     best = nothing; bestll = -Inf
     for spread in (1.2, 1.6, 2.2), c in (0.4, 0.6, 0.8)
         λ0 = [spread^(m - i) / μ̄ for i in 1:m]
@@ -134,7 +134,7 @@ function random_maph(rng, m)
     return MAPHDist(α, T, D)
 end
 
-function fit_general(m, coxfit; nrandom = 20, maxiter = 3000, tol = 1e-10)
+function fit_general(m, coxfit; nrandom = 20, maxiter = 3000, tol = 1e-5)
     rng = MersenneTwister(1000 + m)
     starts = Any[]
     push!(starts, PTDF.maph_simplified_init(m, events; censored = cens))
@@ -240,7 +240,7 @@ function fit_dropping(m)
     for d0 in vcat([PTDF.maph_simplified_init(m, events)],
                    [random_maph(MersenneTwister(50 + i), m) for i in 1:20])
         f = try
-            fit_mle(MAPHDist, events; init = d0, maxiter = 3000, tol = 1e-10)
+            fit_mle(MAPHDist, events; init = d0, maxiter = 3000, tol = 1e-5)
         catch
             continue
         end

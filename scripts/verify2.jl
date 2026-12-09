@@ -24,7 +24,7 @@ ll(d,data) = sum(log(pdf(d,t,k)) for (t,k) in data)
 
 function fit_em(data, init)
     res = PTDF._maph_em(Vector(initial_prob(init)), Matrix(subgenerator(init)),
-                        Matrix(exit_rate_matrix(init)), data; maxiter=5000, tol=1e-7)
+                        Matrix(exit_rate_matrix(init)), data; maxiter=5000, tol = 1e-5)
     return res
 end
 
